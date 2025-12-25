@@ -1,0 +1,238 @@
+@import '@fontsource/outfit/400.css';
+@import '@fontsource/outfit/500.css';
+@import '@fontsource/outfit/600.css';
+@import '@fontsource/outfit/700.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 210 20% 98%;
+    --foreground: 220 20% 10%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 220 20% 10%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 20% 10%;
+
+    --primary: 217 91% 60%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 210 20% 96%;
+    --secondary-foreground: 220 20% 20%;
+
+    --muted: 210 15% 92%;
+    --muted-foreground: 220 10% 45%;
+
+    --accent: 168 76% 42%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 214 20% 88%;
+    --input: 214 20% 88%;
+    --ring: 217 91% 60%;
+
+    --radius: 1rem;
+
+    /* Custom navigation colors */
+    --path-glow: 168 76% 50%;
+    --path-dot: 168 80% 45%;
+    --marker: 217 91% 60%;
+    --marker-pulse: 217 91% 70%;
+    --building: 30 20% 95%;
+    --building-stroke: 220 15% 75%;
+    --corridor: 0 0% 100%;
+    --block-cse: 217 70% 94%;
+    --block-ece: 142 60% 94%;
+    --block-mech: 30 60% 94%;
+    --block-civil: 350 60% 94%;
+    --block-lab: 270 50% 94%;
+    --block-admin: 45 60% 94%;
+    --outdoor: 142 40% 92%;
+    --outdoor-path: 30 30% 85%;
+
+    /* Glassmorphism */
+    --glass: 0 0% 100% / 0.85;
+    --glass-border: 0 0% 100% / 0.5;
+
+    /* Shadows */
+    --shadow-sm: 0 2px 8px -2px hsl(220 20% 10% / 0.08);
+    --shadow-md: 0 8px 24px -4px hsl(220 20% 10% / 0.12);
+    --shadow-lg: 0 16px 48px -8px hsl(220 20% 10% / 0.16);
+    --shadow-glow: 0 0 20px hsl(var(--path-glow) / 0.5);
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 220 20% 8%;
+    --foreground: 210 20% 98%;
+
+    --card: 220 20% 12%;
+    --card-foreground: 210 20% 98%;
+
+    --popover: 220 20% 12%;
+    --popover-foreground: 210 20% 98%;
+
+    --primary: 217 91% 60%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 220 15% 18%;
+    --secondary-foreground: 210 20% 90%;
+
+    --muted: 220 15% 20%;
+    --muted-foreground: 220 10% 60%;
+
+    --accent: 168 76% 42%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 62% 50%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 15% 22%;
+    --input: 220 15% 22%;
+    --ring: 217 91% 60%;
+
+    --building: 220 15% 15%;
+    --building-stroke: 220 15% 30%;
+    --corridor: 220 15% 18%;
+    --block-cse: 217 40% 20%;
+    --block-ece: 142 30% 18%;
+    --block-mech: 30 30% 18%;
+    --block-civil: 350 30% 18%;
+    --block-lab: 270 25% 18%;
+    --block-admin: 45 30% 18%;
+    --outdoor: 142 20% 12%;
+    --outdoor-path: 30 15% 25%;
+
+    --glass: 220 20% 12% / 0.9;
+    --glass-border: 220 15% 25% / 0.5;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    font-family: 'Outfit', system-ui, sans-serif;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+  }
+}
+
+@layer components {
+  .glass-panel {
+    @apply bg-[hsl(var(--glass))] backdrop-blur-xl border border-[hsl(var(--glass-border))] rounded-2xl;
+    box-shadow: var(--shadow-md);
+  }
+
+  .nav-button {
+    @apply h-14 px-6 text-base font-semibold rounded-xl transition-all duration-200 active:scale-95;
+  }
+
+  .nav-button-primary {
+    @apply nav-button bg-primary text-primary-foreground hover:brightness-110;
+    box-shadow: 0 4px 16px hsl(var(--primary) / 0.4);
+  }
+
+  .nav-button-secondary {
+    @apply nav-button bg-secondary text-secondary-foreground hover:bg-muted;
+  }
+
+  .nav-button-accent {
+    @apply nav-button bg-accent text-accent-foreground hover:brightness-110;
+    box-shadow: 0 4px 16px hsl(var(--accent) / 0.4);
+  }
+
+  .location-selector {
+    @apply glass-panel p-4 w-full;
+  }
+
+  .control-button {
+    @apply w-12 h-12 rounded-full flex items-center justify-center transition-all duration-200 active:scale-95;
+    @apply bg-[hsl(var(--glass))] backdrop-blur-xl border border-[hsl(var(--glass-border))];
+    box-shadow: var(--shadow-sm);
+  }
+
+  .control-button:hover {
+    box-shadow: var(--shadow-md);
+  }
+}
+
+@layer utilities {
+  .path-glow {
+    filter: drop-shadow(0 0 8px hsl(var(--path-glow)));
+  }
+
+  .marker-pulse {
+    animation: pulse-ring 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+
+  @keyframes pulse-ring {
+    0%, 100% {
+      opacity: 0.6;
+      transform: scale(1);
+    }
+    50% {
+      opacity: 0.3;
+      transform: scale(1.5);
+    }
+  }
+
+  .dot-flow {
+    animation: flow 1.5s linear infinite;
+  }
+
+  @keyframes flow {
+    0% {
+      stroke-dashoffset: 20;
+    }
+    100% {
+      stroke-dashoffset: 0;
+    }
+  }
+
+  .fade-in-up {
+    animation: fadeInUp 0.4s ease-out;
+  }
+
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .slide-up {
+    animation: slideUp 0.3s ease-out;
+  }
+
+  @keyframes slideUp {
+    from {
+      transform: translateY(100%);
+    }
+    to {
+      transform: translateY(0);
+    }
+  }
+}
